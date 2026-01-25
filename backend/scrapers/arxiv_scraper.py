@@ -3,9 +3,10 @@ import feedparser
 import csv
 from datetime import datetime, timedelta
 import os
+import time 
 
 ARXIV_API_URL = "http://export.arxiv.org/api/query?"
-OUTPUT_DIR = "../data" #Save Csv in data/ folder
+OUTPUT_DIR = "data" #Save Csv in data/ folder
 OUTPUT_FILE = "papers.csv"
 
 CATEGORIES = [
@@ -14,7 +15,7 @@ CATEGORIES = [
     "cat:cs.CL",
     "cat:stat.ML"
 ]
-MAX_RESULTS = 100
+MAX_RESULTS = 5000
 
 def fetch_arxiv_papers():
     """
@@ -25,7 +26,8 @@ def fetch_arxiv_papers():
         print(f"Fetching {category}...")
 
         # Correctly format the search_query parameter for the arXiv API
-        search_query_param = f"search_query={category}&start=0&max_results=25&sortBy=submittedDate&sortOrder=descending"
+        search_query_param = f"search_query={category}&start=0&max_results={MAX_RESULTS//len(CATEGORIES)}&sortBy=submittedDate&sortOrder=descending"
+        time.sleep(3)
         response = requests.get(ARXIV_API_URL + search_query_param)
         feed = feedparser.parse(response.content)
 
@@ -34,10 +36,11 @@ def fetch_arxiv_papers():
             paper = {
                 'arxiv_id': entry.id.split('/abs')[-1],
                 'title' : entry.title,
-                'authors':',' .join([author.name for author in entry.authors]),
+                'authors':','.join([author.name for author in entry.authors]),
                 'abstract': entry.summary,
                 'published_date':entry.published,
-                'url' : entry.id
+                'url' : entry.id,
+                'category': category.replace('cat:', '')
             }
             all_papers.append(paper)
 
@@ -52,7 +55,7 @@ def save_to_csv(papers):
     file_path = os.path.join(OUTPUT_DIR, OUTPUT_FILE)
 
     with open(file_path, "w", newline='', encoding='utf-8') as csvfile:
-        fieldnames = ['arxiv_id','title','authors','abstract','published_date','url']
+        fieldnames = ['arxiv_id','title','authors','abstract','published_date','url','category']
         writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(papers)

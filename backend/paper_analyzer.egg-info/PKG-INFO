@@ -15,3 +15,4 @@ Requires-Dist: python-dotenv==1.0.0
 Requires-Dist: pydantic==2.5.3
 Requires-Dist: redis==5.0.1
 Requires-Dist: pytest==7.4.4
+Requires-Dist: pandas>=2.0.0
