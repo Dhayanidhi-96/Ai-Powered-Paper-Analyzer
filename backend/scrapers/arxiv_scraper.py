@@ -7,15 +7,19 @@ import time
 
 ARXIV_API_URL = "http://export.arxiv.org/api/query?"
 OUTPUT_DIR = "data" #Save Csv in data/ folder
-OUTPUT_FILE = "papers.csv"
+OUTPUT_FILE = "papers_extended.csv"
 
 CATEGORIES = [
     "cat:cs.AI",
     "cat:cs.LG",
     "cat:cs.CL",
-    "cat:stat.ML"
+    "cat:stat.ML",
+    "cat:cs.NE",
+    "cat:cs.CV"
 ]
-MAX_RESULTS = 5000
+
+
+MAX_RESULTS = 12000
 
 def fetch_arxiv_papers():
     """

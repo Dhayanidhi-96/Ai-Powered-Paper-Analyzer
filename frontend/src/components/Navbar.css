@@ -1,0 +1,45 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  height: 60px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(12px);
+}
+
+.navbar-left { display: flex; align-items: center; gap: 24px; }
+.navbar-right { display: flex; align-items: center; gap: 10px; }
+
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo-icon { font-size: 24px; }
+.logo-text { display: block; font-weight: 700; font-size: 15px; letter-spacing: -0.3px; }
+.logo-sub { display: block; font-size: 10px; color: var(--text-muted); margin-top: -2px; }
+
+.nav-stats { display: flex; align-items: center; gap: 10px; }
+.nav-stat { font-size: 12px; color: var(--text-muted); }
+.nav-stat strong { color: var(--text); }
+.nav-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--border); }
+
+.badge-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 700;
+  background: var(--primary);
+  color: white;
+  margin-left: 2px;
+}
+
+@media (max-width: 768px) {
+  .nav-stats { display: none; }
+}

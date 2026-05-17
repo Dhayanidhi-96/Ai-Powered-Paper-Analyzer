@@ -1,0 +1,29 @@
+.statsbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  flex: 1;
+  min-width: 140px;
+  transition: var(--transition);
+}
+.stat-card:hover {
+  border-color: var(--primary);
+  background: var(--primary-glow);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.stat-icon { font-size: 22px; }
+.stat-value { font-size: 18px; font-weight: 700; letter-spacing: -0.3px; }
+.stat-label { font-size: 11px; color: var(--text-muted); margin-top: 1px; }

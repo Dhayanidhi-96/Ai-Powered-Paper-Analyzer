@@ -11,13 +11,23 @@ dependencies = [
     "psycopg2-binary==2.9.9",
     "requests==2.31.0",
     "feedparser==6.0.10",
+
+    # 🔒 ML / Vector Stack (PINNED — DO NOT FLOAT)
+    "numpy==1.26.4",
     "sentence-transformers==2.2.2",
     "faiss-cpu==1.7.4",
+    "huggingface-hub==0.19.4",
+    "transformers==4.30.2",
+    "torch>=2.0",
+
+    # App / Infra
     "python-dotenv==1.0.0",
     "pydantic==2.5.3",
     "redis==5.0.1",
     "pytest==7.4.4",
-    "pandas>=2.0.0"
+
+    # ⚠️ Pandas pinned below NumPy 2.x
+    "pandas>=1.5,<2.2"
 ]
 
 [build-system]

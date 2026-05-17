@@ -1,0 +1,88 @@
+.reading-panel {
+  position: fixed;
+  right: 0; top: 60px; bottom: 0;
+  width: 360px;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  z-index: 150;
+  box-shadow: -8px 0 32px rgba(0,0,0,0.3);
+  animation: slideIn 0.25s ease;
+}
+@keyframes slideIn { from { transform: translateX(100%); } to { transform: none; } }
+
+.reading-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 18px;
+  border-bottom: 1px solid var(--border);
+}
+.reading-title { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+.reading-count { font-size: 12px; color: var(--text-muted); }
+.reading-actions { display: flex; align-items: center; gap: 6px; }
+
+.drop-zone {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  transition: background 0.2s;
+}
+.drop-zone.active { background: var(--primary-glow); }
+
+.drop-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 8px;
+  color: var(--text-dim);
+  text-align: center;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+  min-height: 200px;
+}
+.drop-icon { font-size: 36px; margin-bottom: 6px; }
+.drop-hint { font-size: 11px; }
+
+.reading-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 8px;
+  transition: var(--transition);
+}
+.reading-item:hover { border-color: var(--primary); background: var(--primary-glow); }
+
+.reading-item-content { flex: 1; min-width: 0; }
+.reading-item-title {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+  text-decoration: none;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 4px;
+  transition: color 0.15s;
+}
+.reading-item-title:hover { color: var(--primary); }
+.reading-item-meta { font-size: 11px; color: var(--text-dim); }
+
+.remove-btn {
+  color: var(--text-dim);
+  font-size: 12px;
+  flex-shrink: 0;
+  padding: 2px 5px;
+}
+.remove-btn:hover { color: var(--danger); background: rgba(239,68,68,0.1); }
